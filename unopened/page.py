@@ -29,6 +29,10 @@ p{color:var(--soft);margin:0}
 .tools{display:flex;gap:10px;margin-bottom:8px}
 input,select{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:8px;padding:9px 12px}
 input{flex:1;min-width:0}
+.pick{position:relative}
+.pick select{appearance:none;-webkit-appearance:none;height:100%;padding-right:38px;cursor:pointer}
+.pick::after{content:"";position:absolute;right:17px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid var(--soft);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+option{color:#26231e;background:#fff}
 :focus-visible{outline:2px solid var(--bar);outline-offset:2px}
 ul{list-style:none;margin:0;padding:0}
 li{display:grid;grid-template-columns:1fr 76px 92px;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
@@ -37,7 +41,7 @@ li span{overflow-wrap:anywhere}li em{font-style:normal;color:var(--soft);text-al
 <h1>__TITLE__</h1><p>__SUMMARY__</p>
 <div class="years" id="years"></div>
 <div class="tools"><input id="find" type="search" placeholder="Find a file" aria-label="Find a file">
-<select id="sort" aria-label="Sort by"><option value="size">Largest</option><option value="age">Oldest</option><option value="name">Name</option></select></div>
+<span class="pick"><select id="sort" aria-label="Sort by"><option value="size">Largest</option><option value="age">Oldest</option><option value="name">Name</option></select></span></div>
 <ul id="list"></ul><p id="none" hidden>No files match.</p>
 <script>
 const data=__DATA__;let year=null;
