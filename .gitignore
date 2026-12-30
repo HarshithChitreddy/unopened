@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
+.DS_Store
+
+# Saved reports list your own file names
+*.html
+*.json
